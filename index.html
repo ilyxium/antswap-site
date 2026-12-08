@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AntSwap</title>
-<meta name="claude:search" content="One-page website for AntSwap, a Telegram bot that trades any Solana token from a typed message or a voice note, powered by AntSeed. Forest green and sand bands with amber highlights; the hero has a live ant-swarm particle field and a phone playing a voice note becoming a confirmed swap. Includes how it works, an annotated trade card, AntSeed written in particles, setup instructions and an FAQ.">
+<meta name="claude:search" content="One-page website for AntSwap, a Telegram bot that trades any Solana token from a typed message or a voice note, powered by AntSeed. Forest green and sand bands with amber highlights; the hero has a live ant-swarm particle field and a phone playing a voice note becoming a confirmed swap. Includes how it works, AntSeed written in particles, setup instructions and an FAQ.">
 <meta name="description" content="Trade any Solana token from Telegram by text or voice note. Powered by AntSeed.">
 <meta name="theme-color" content="#0F4027">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -99,26 +99,12 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(235,207,1
 .flow svg{width:34px;height:34px;fill:none;stroke:var(--g);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .flow p{color:var(--gmute);font-size:16px}
 .tag{justify-self:start;font-size:13px;font-weight:800;color:var(--sand);background:var(--g);border-radius:6px;padding:2px 9px}
-/* safety */
-.anno{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:start}
-.bigcard{position:sticky;top:110px;font:clamp(13px,1.45vw,18px)/1.8 "JetBrains Mono",monospace;white-space:pre;overflow-x:auto;background:#fbf4ea;color:#3a4a3f;border-radius:22px 22px 22px 6px;padding:clamp(20px,2.6vw,32px);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
-.bigcard b{color:var(--g)}
-.bigcard .ok{color:#2f7a52}
-.bigcard .k{display:inline-block;margin-top:10px;padding:4px 16px;border-radius:9px;background:var(--g);color:var(--sand);font-weight:600}
-.bigcard .k+.k{background:transparent;color:var(--g);border:1px solid rgba(15,64,39,.3)}
-.notes{list-style:none;margin:0;padding:0}
-.notes li{display:grid;gap:4px;padding:18px 0;border-top:1px solid rgba(235,207,173,.22)}
-.notes li:first-child{border-top:0;padding-top:4px}
-.notes p{color:var(--mute);font-size:16px}
 .foot{margin-top:clamp(28px,4vw,44px);font:13px/1.5 "JetBrains Mono",monospace;color:var(--mute)}
 /* antseed */
 #antseed{background:var(--gd);text-align:center}
 #antseed .pre{display:inline-block;font:850 clamp(20px,2.4vw,30px)/1 Anybody,sans-serif;font-stretch:125%;color:var(--gd);background:var(--amb);padding:10px 18px;border-radius:10px}
 #txt{display:block;width:100vw;margin:16px calc(50% - 50vw) 16px;height:22vw;cursor:crosshair}
 #antseed .lede{margin:0 auto;color:var(--mute)}
-.who{max-width:24em;margin:clamp(36px,5vw,56px) auto 0;font:750 clamp(22px,2.7vw,36px)/1.22 Anybody,sans-serif;font-stretch:112%;letter-spacing:-.015em;text-wrap:balance}
-.who em{font-style:normal;color:var(--amb)}
-.who span{color:var(--mute)}
 /* setup */
 .setup{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;align-items:start}
 .panel{padding:clamp(22px,3vw,34px);border-radius:22px;background:var(--sandl);border:1px solid rgba(15,64,39,.14)}
@@ -153,7 +139,7 @@ details p{padding-bottom:20px;color:var(--mute);max-width:62ch}
 footer{padding:28px max(5vw,16px) 40px;background:var(--gd);font-size:15px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
 footer .logo{color:var(--sand);font-size:18px}
-@media (max-width:1000px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0;gap:28px}.flow li{border-top:2px solid var(--g)}.anno,.setup,.faq{grid-template-columns:minmax(0,1fr)}.bigcard{position:static}.flow li:last-child{grid-column:1/-1}}
+@media (max-width:1000px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0;gap:28px}.flow li{border-top:2px solid var(--g)}.setup,.faq{grid-template-columns:minmax(0,1fr)}.flow li:last-child{grid-column:1/-1}}
 @media (max-width:760px){.hero,.head,.end{grid-template-columns:minmax(0,1fr)}nav .links{display:none}nav .btn{margin-left:auto}.screen{height:520px}.flow{grid-template-columns:minmax(0,1fr)}.flow li:last-child{grid-column:auto}.end svg{justify-self:start;max-width:160px}}
 @media (max-width:460px){.cmd pre{font-size:13px}.logo{font-size:19px}nav .btn{padding:0 14px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wave i,.keys .go{animation:none}.st,h1 span{transition:none}}
@@ -172,7 +158,7 @@ footer .logo{color:var(--sand);font-size:18px}
 <nav aria-label="Main">
   <div class="wrap">
     <a class="logo" href="#top"><span class="av"><svg><use href="#ant"/></svg></span>AntSwap</a>
-    <div class="links"><a href="#how">How it works</a><a href="#safety">Safety</a><a href="#antseed">AntSeed</a><a href="#setup">Set up</a><a href="#faq">FAQ</a></div>
+    <div class="links"><a href="#how">How it works</a><a href="#antseed">AntSeed</a><a href="#setup">Set up</a><a href="#faq">FAQ</a></div>
     <a class="btn amb tg" href="#setup">Open in Telegram</a>
   </div>
 </nav>
@@ -221,43 +207,16 @@ Quote valid: 30s</div>
 <section class="band sandband" id="how">
   <div class="wrap">
     <div class="head">
-      <h2>Read twice by AI. Then code takes over.</h2>
+      <h2>What happens when you hit send.</h2>
       <p class="lede">The models only work out what you meant. They never pick a token address, set an amount or sign anything.</p>
     </div>
     <ol class="flow">
       <li><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><h3>You say it</h3><p>Text, a pump.fun or DEX Screener link, or a voice note. You see exactly what was heard.</p></li>
       <li class="ai"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4.5"/><circle cx="16" cy="12" r="4.5"/></svg><h3>Two models agree</h3><p>Two different AntSeed models read it. If they disagree, you pick.</p><span class="tag">AntSeed</span></li>
       <li><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg><h3>Code finds the token</h3><p>Jupiter's verified list and your holdings. Two tokens, one ticker? It asks.</p></li>
-      <li><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/></svg><h3>Checked and simulated</h3><p>Decoded, checked against an allowlist, run on a simulator. The card shows that result.</p></li>
+      <li><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/></svg><h3>Checked and simulated</h3><p>Swap programs only, never transfers out of your wallet. The exact trade runs on a simulator, and the card shows the result.</p></li>
       <li><svg viewBox="0 0 24 24"><path d="M9 11V5a2 2 0 0 1 4 0v5l5 1a2 2 0 0 1 1.6 2.3L18.8 18a3 3 0 0 1-3 2.5H11a3 3 0 0 1-2.4-1.2L5 14.5a1.6 1.6 0 0 1 2.3-2.2z"/></svg><h3>You tap Confirm</h3><p>Nothing moves without your tap. Quotes last 30 seconds and refresh on confirm.</p></li>
     </ol>
-  </div>
-</section>
-
-<section class="band" id="safety">
-  <div class="wrap">
-    <div class="head">
-      <h2>Read the card. Then tap.</h2>
-      <p class="lede mute">Everything on it comes from plain code running your exact trade first. AI never touches this part.</p>
-    </div>
-    <div class="anno">
-<div class="bigcard" role="img" aria-label="A trade card for 50 USDC to BONK, with notes on what each line means"><b>SWAP on Solana</b>
-You pay:  50 USDC        <span class="ok">✓ verified</span>
-You get:  ~2,481,203 BONK
-          min 2,431,579 at 2.0%
-Fee:      0.375 USDC (0.75%)
-Route:    Jupiter → Raydium
-Quote valid: 30s
-<span class="k">Confirm</span> <span class="k">Cancel</span></div>
-      <ol class="notes">
-        <li><h3>Checked tokens</h3><p>✓ means it's on Jupiter's verified list. Anything else gets a risk card first. Tokens built to freeze you or block selling are refused.</p></li>
-        <li><h3>Simulated, not guessed</h3><p>The exact transaction is run before you see it. These numbers are its result, not an estimate.</p></li>
-        <li><h3>The whole fee</h3><p>0.75%, plus Solana's network fee at cost. Nothing gets added after you tap.</p></li>
-        <li><h3>Swap programs only</h3><p>The transaction is decoded and checked against an allowlist. No token approvals, no transfers out of your wallet.</p></li>
-        <li><h3>Nothing moves without you</h3><p>Quotes last 30 seconds and refresh when you tap Confirm.</p></li>
-      </ol>
-    </div>
-    <p class="foot">Then your wallet's own Privy policy checks it again before anything is signed.</p>
   </div>
 </section>
 
@@ -265,8 +224,7 @@ Quote valid: 30s
   <div class="wrap">
     <p class="pre">Powered by</p>
     <canvas id="txt" role="img" aria-label="AntSeed, written in particles"></canvas>
-    <p class="lede">AntSeed is an open network of AI providers. AntSwap pays per request, so no single AI company sits between you and your trades. Run your cursor through the name.</p>
-    <p class="who">Two <em>AntSeed</em> models read every message. <span>Plain code builds and checks the trade. Jupiter routes it. Nothing moves until you tap.</span></p>
+    <p class="lede">Fast models from an open AI network. Both read your message at once, so your card is back in seconds.</p>
   </div>
 </section>
 
@@ -279,7 +237,6 @@ Quote valid: 30s
     <div class="setup">
       <div class="panel">
         <h3>Start trading</h3>
-        <p class="mute">In Telegram, on your phone or desktop.</p>
         <ol class="steps">
           <li><b>Open the bot</b><p>Tap Open in Telegram, then Start.</p></li>
           <li><b>Create your wallet</b><p>One tap opens the wallet page inside Telegram. Turn on trading there.</p></li>
@@ -321,10 +278,9 @@ npm start</pre></div></li>
     <h2>Questions</h2>
     <div>
       <details open><summary>Does AntSwap hold my money?</summary><p>No. Funds sit in your own Privy wallet. The bot can only sign swaps you confirm, within a policy on that wallet, and you can switch it off any time.</p></details>
-      <details><summary>What does it cost?</summary><p>0.75% per swap, shown on every card before you confirm, plus Solana's network fee at cost.</p></details>
-      <details><summary>What if it misunderstands me?</summary><p>Two different models must agree, and the card spells out exactly what will happen. If they disagree or something is missing, it asks. Wrong card? Tap Cancel.</p></details>
+      <details><summary>What does it cost?</summary><p>0.75% per swap, plus Solana's network fee at cost.</p></details>
       <details><summary>Can I buy memecoins?</summary><p>Yes, including fresh pump.fun tokens by link or address. Unverified tokens get a risk card first, and ones that can freeze you or block selling are refused. There's no cap on trade size.</p></details>
-      <details><summary>Voice notes in other languages?</summary><p>English for now, up to 30 seconds. You always see the transcript first.</p></details>
+      <details><summary>Voice notes in other languages?</summary><p>English for now, up to 30 seconds.</p></details>
       <details><summary>Other chains?</summary><p>Solana only at launch. Base and others are on the roadmap.</p></details>
     </div>
   </div>
@@ -333,7 +289,6 @@ npm start</pre></div></li>
 <section class="band end">
   <div style="display:grid;gap:22px;justify-items:start">
     <h2>One message away.</h2>
-    <p class="lede">Open the bot, make your wallet, say what you want.</p>
     <a class="btn tg" href="#setup">Open in Telegram</a>
   </div>
   <svg viewBox="0 0 64 64" role="img" aria-label="An ant carrying a seed"><use href="#ant"/></svg>
