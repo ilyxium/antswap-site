@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AntSwap</title>
-<meta name="claude:search" content="One-page website for AntSwap, a Telegram bot that trades any Solana token from a typed message or a voice note, powered by AntSeed. Forest green and sand bands with amber highlights; the hero has a live ant-swarm particle field and a phone playing a voice note becoming a confirmed swap. Includes how it works, AntSeed written in particles, setup instructions and an FAQ.">
-<meta name="description" content="Trade any Solana token from Telegram by text or voice note. Powered by AntSeed.">
+<meta name="claude:search" content="One-page website for AntSwap, a Telegram bot that trades tokens on Solana and Base from a typed message or a voice note, powered by AntSeed. Forest green and sand bands with amber highlights; the hero has a live ant-swarm particle field and a phone playing a voice note becoming a confirmed swap. Includes how it works and how it stays safe, the two chains (Solana and Base, bridged by Relay), trading tools (take profit, stop loss, trailing stops, limit buys, copy trading, PnL), AntSeed written in particles, setup instructions and an FAQ.">
+<meta name="description" content="Trade tokens on Solana and Base from Telegram by text or voice note. Take profit, stop loss, copy trading. Powered by AntSeed.">
 <meta name="theme-color" content="#0F4027">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,6 +88,11 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(235,207,1
 .keys .go{background:var(--amb);color:var(--gd);animation:press 3.4s ease-in-out infinite}
 .big{font:850 18px/1.2 Anybody,sans-serif;font-stretch:115%}
 .lnk{color:#2f7a52;text-decoration:underline}
+.keys.auto span{font-size:13px;padding:7px 2px}
+.fund{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:15px}
+.fund span{display:inline-flex;align-items:baseline;gap:8px;padding:7px 14px 7px 7px;border-radius:999px;background:rgba(10,46,28,.7);border:1px solid rgba(235,207,173,.22);color:var(--mute)}
+.fund b{font:850 14px/1 Anybody,sans-serif;font-stretch:115%;color:var(--gd);background:var(--sand);border-radius:999px;padding:6px 10px}
+.fund span:nth-child(2) b{background:var(--amb)}
 @keyframes bounce{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
 @keyframes press{0%,72%,100%{transform:scale(1)}80%{transform:scale(.93)}}
 /* how */
@@ -99,7 +104,52 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(235,207,1
 .flow svg{width:34px;height:34px;fill:none;stroke:var(--g);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .flow p{color:var(--gmute);font-size:16px}
 .tag{justify-self:start;font-size:13px;font-weight:800;color:var(--sand);background:var(--g);border-radius:6px;padding:2px 9px}
+.guard{margin-top:clamp(40px,5vw,64px);background:var(--g);color:var(--sand);border-radius:22px;padding:clamp(24px,3.4vw,44px);display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:24px 48px}
+.guard h3{font-size:clamp(26px,2.6vw,34px);font-stretch:125%;line-height:1.05}
+.guard dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 36px}
+.guard dt{font-weight:800;font-size:18px;color:var(--amb);margin-bottom:4px}
+.guard dd{margin:0;font-size:16px;color:var(--mute)}
+.guard .caveat{grid-column:1/-1;margin:0;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--sand) 22%,transparent);font-size:15px;color:var(--mute)}
+.guard .caveat b{color:var(--sand)}
 .foot{margin-top:clamp(28px,4vw,44px);font:13px/1.5 "JetBrains Mono",monospace;color:var(--mute)}
+/* chains */
+.chains{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.chain{background:var(--gd);border:1px solid rgba(235,207,173,.16);border-radius:22px;padding:clamp(22px,2.6vw,32px);display:grid;gap:14px;align-content:start}
+.chain h3{font-size:clamp(40px,4.4vw,60px);font-stretch:135%;line-height:.95;letter-spacing:-.03em}
+.chain.base h3{color:var(--amb)}
+.chain > p:last-child,.relay > p:last-child{color:var(--mute);font-size:16px}
+.dep{justify-self:start;font:600 12px/1 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;padding:7px 10px;border-radius:6px;background:rgba(235,207,173,.1);color:var(--sand)}
+.base .dep{background:rgba(242,161,30,.16);color:var(--amb)}
+.says{list-style:none;margin:0;padding:0;display:grid;gap:7px;justify-items:start}
+.says li{font:14px/1.35 "JetBrains Mono",monospace;background:var(--g);color:var(--sand);border:1px solid rgba(235,207,173,.2);border-radius:14px 14px 4px 14px;padding:7px 11px}
+.relay{display:grid;gap:14px;align-content:center;justify-items:center;text-align:center;padding:8px 0}
+.relay .says{justify-items:center}
+.trail{width:100%;max-width:190px;overflow:visible}
+.trail path{fill:none;stroke:var(--amb);stroke-width:2.4;stroke-dasharray:.5 6;stroke-linecap:round}
+.trail circle{fill:var(--sand)}
+.trail .go1{animation:run 3.2s linear infinite}
+.trail .go2{animation:back 3.2s linear infinite 1.6s}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(112px)}}
+@keyframes back{from{transform:translateX(0)}to{transform:translateX(-112px)}}
+.via{font:850 clamp(20px,2vw,26px)/1 Anybody,sans-serif;font-stretch:120%}
+.via b{color:var(--amb)}
+.payask{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:center;border-top:1px solid rgba(235,207,173,.18);padding-top:clamp(28px,3.4vw,44px)}
+.payask h3{font-size:clamp(24px,2.4vw,30px);margin-bottom:10px}
+.also{margin-top:18px;font-size:15px;color:var(--mute);border-left:3px solid var(--amb);padding-left:12px}
+.mini{background:var(--sand);color:var(--gd);border-radius:22px;padding:16px;display:grid;gap:8px}
+.mini .msg{font-size:15px;justify-self:start}
+.mini .msg.me{justify-self:end}
+.opts{display:grid;gap:6px}
+.opts span{background:#fbf4ea;border-radius:10px;padding:9px 12px;font-size:14px;font-weight:700;color:#2f7a52;text-align:center}
+/* tools */
+.tools{list-style:none;margin:0;padding:0;border-top:2px solid var(--g)}
+.tools li{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr) minmax(0,1.25fr);gap:6px 28px;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(15,64,39,.18)}
+.tools b{font:850 19px/1.2 Anybody,sans-serif;font-stretch:112%}
+.tools code{justify-self:start;font:14px/1.35 "JetBrains Mono",monospace;background:var(--g);color:var(--sand);border-radius:14px 14px 4px 14px;padding:7px 11px}
+.tools p{color:var(--gmute);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips i{font-style:normal;font-size:14px;font-weight:700;color:#2f7a52;background:#fbf4ea;border:1px solid rgba(15,64,39,.14);border-radius:10px;padding:6px 10px}
+.small{margin-top:20px;font-size:15px;color:var(--gmute)}
 /* antseed */
 #antseed{background:var(--gd);text-align:center}
 #antseed .pre{display:inline-block;font:850 clamp(20px,2.4vw,30px)/1 Anybody,sans-serif;font-stretch:125%;color:var(--gd);background:var(--amb);padding:10px 18px;border-radius:10px}
@@ -110,6 +160,8 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(235,207,1
 .panel{padding:clamp(22px,3vw,34px);border-radius:22px;background:var(--sandl);border:1px solid rgba(15,64,39,.14)}
 .panel.dark{background:var(--g);color:var(--sand);border-color:transparent}
 .panel h3{font-size:26px;margin-bottom:6px}
+.price{margin-top:26px;padding-top:18px;border-top:1px solid rgba(15,64,39,.16);font-size:16px;color:var(--gmute)}
+.price b{font:850 30px/1 Anybody,sans-serif;font-stretch:125%;color:var(--g);margin-right:6px}
 .steps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:22px;counter-reset:s}
 .steps li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:4px 14px;counter-increment:s}
 .steps li::before{content:counter(s);grid-row:1/span 3;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:850 17px/1 Anybody,sans-serif;background:var(--amb);color:var(--gd)}
@@ -139,10 +191,10 @@ details p{padding-bottom:20px;color:var(--mute);max-width:62ch}
 footer{padding:28px max(5vw,16px) 40px;background:var(--gd);font-size:15px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
 footer .logo{color:var(--sand);font-size:18px}
-@media (max-width:1000px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0;gap:28px}.flow li{border-top:2px solid var(--g)}.setup,.faq{grid-template-columns:minmax(0,1fr)}.flow li:last-child{grid-column:1/-1}}
-@media (max-width:760px){.hero,.head,.end{grid-template-columns:minmax(0,1fr)}nav .links{display:none}nav .btn{margin-left:auto}.screen{height:520px}.flow{grid-template-columns:minmax(0,1fr)}.flow li:last-child{grid-column:auto}.end svg{justify-self:start;max-width:160px}}
+@media (max-width:1000px){.chains{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.relay{grid-column:1/-1;grid-row:2}.guard{grid-template-columns:minmax(0,1fr)}.tools li{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.tools li p{grid-column:2}.flow{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0;gap:28px}.flow li{border-top:2px solid var(--g)}.setup,.faq{grid-template-columns:minmax(0,1fr)}.flow li:last-child{grid-column:1/-1}}
+@media (max-width:760px){.chains,.payask,.guard dl{grid-template-columns:minmax(0,1fr)}.relay{grid-row:auto}.tools li{grid-template-columns:minmax(0,1fr)}.tools li p{grid-column:auto}.hero,.head,.end{grid-template-columns:minmax(0,1fr)}nav .links{display:none}nav .btn{margin-left:auto}.screen{height:520px}.flow{grid-template-columns:minmax(0,1fr)}.flow li:last-child{grid-column:auto}.end svg{justify-self:start;max-width:160px}}
 @media (max-width:460px){.cmd pre{font-size:13px}.logo{font-size:19px}nav .btn{padding:0 14px;font-size:15px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wave i,.keys .go{animation:none}.st,h1 span{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wave i,.keys .go,.trail circle{animation:none}.st,h1 span{transition:none}}
 </style>
 </head>
 <body>
@@ -158,7 +210,7 @@ footer .logo{color:var(--sand);font-size:18px}
 <nav aria-label="Main">
   <div class="wrap">
     <a class="logo" href="#top"><span class="av"><svg><use href="#ant"/></svg></span>AntSwap</a>
-    <div class="links"><a href="#how">How it works</a><a href="#antseed">AntSeed</a><a href="#setup">Set up</a><a href="#faq">FAQ</a></div>
+    <div class="links"><a href="#how">How it works</a><a href="#chains">Solana + Base</a><a href="#tools">Tools</a><a href="#setup">Set up</a><a href="#faq">FAQ</a></div>
     <a class="btn amb tg" href="#setup">Open in Telegram</a>
   </div>
 </nav>
@@ -168,7 +220,8 @@ footer .logo{color:var(--sand);font-size:18px}
   <div class="wrap hero" data-s="1">
     <div class="lead">
       <h1 aria-label="Say it. See it. Swap it."><span class="w0">Say it.</span><span class="w1">See it.</span><span class="w2">Swap it.</span></h1>
-      <p class="lede">Trade any Solana token from Telegram. Type it or send a voice note, check the card, tap once.</p>
+      <p class="lede">Trade tokens on Solana and Base from Telegram. Type it or send a voice note, check the card, tap once.</p>
+      <div class="fund"><span><b>Solana</b>SOL · USDC</span><span><b>Base</b>ETH · USDC</span></div>
       <div class="cta"><a class="btn amb tg" href="#setup">Open in Telegram</a><a class="btn line" href="#how">How it works</a></div>
       <a class="pw" href="#antseed"><svg aria-hidden="true"><use href="#seed"/></svg>Powered by AntSeed</a>
     </div>
@@ -196,7 +249,8 @@ Quote valid: 30s</div>
         </div>
         <div class="st s2">
           <div class="msg"><span class="big">Done ✓</span><br>Paid 50 USDC, got 2,479,870 BONK.<br><span class="lnk">View on Solscan</span><span class="t">12:42</span></div>
-          <div class="msg me">sell half my bonk for sol</div>
+          <div class="keys auto"><span>TP 2x (half)</span><span>SL −30%</span><span>Trail 20%</span></div>
+          <div class="msg me">swap 0.2 SOL to BRETT on base</div>
         </div>
       </div>
     </div>
@@ -213,10 +267,80 @@ Quote valid: 30s</div>
     <ol class="flow">
       <li><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><h3>You say it</h3><p>Text, a pump.fun or DEX Screener link, or a voice note. You see exactly what was heard.</p></li>
       <li class="ai"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4.5"/><circle cx="16" cy="12" r="4.5"/></svg><h3>Two models agree</h3><p>Two different AntSeed models read it. If they disagree, you pick.</p><span class="tag">AntSeed</span></li>
-      <li><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg><h3>Code finds the token</h3><p>Jupiter's verified list and your holdings. Two tokens, one ticker? It asks.</p></li>
-      <li><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/></svg><h3>Checked and simulated</h3><p>Swap programs only, never transfers out of your wallet. The exact trade runs on a simulator, and the card shows the result.</p></li>
-      <li><svg viewBox="0 0 24 24"><path d="M9 11V5a2 2 0 0 1 4 0v5l5 1a2 2 0 0 1 1.6 2.3L18.8 18a3 3 0 0 1-3 2.5H11a3 3 0 0 1-2.4-1.2L5 14.5a1.6 1.6 0 0 1 2.3-2.2z"/></svg><h3>You tap Confirm</h3><p>Nothing moves without your tap. Quotes last 30 seconds and refresh on confirm.</p></li>
+      <li><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg><h3>Code finds the token</h3><p>Verified lists and your own holdings. Two tokens on one ticker, or nothing said about what to pay with? It asks.</p></li>
+      <li><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/></svg><h3>Checked and simulated</h3><p>A risk check on the token, then the exact trade is checked and, on Solana, run on a simulator. The card shows the result.</p></li>
+      <li><svg viewBox="0 0 24 24"><path d="M9 11V5a2 2 0 0 1 4 0v5l5 1a2 2 0 0 1 1.6 2.3L18.8 18a3 3 0 0 1-3 2.5H11a3 3 0 0 1-2.4-1.2L5 14.5a1.6 1.6 0 0 1 2.3-2.2z"/></svg><h3>You tap Confirm</h3><p>A trade goes through when you tap. Orders and copy trades you set up run on their own when they trigger. Base trades and bridges you sign yourself, on the wallet page.</p></li>
     </ol>
+    <div class="guard">
+      <h3>What the bot can't do</h3>
+      <dl>
+        <div><dt>Sign a trade it hasn't checked</dt><dd>Every trade it signs, orders and copy trades included, is decoded, checked against an allowlist and simulated first. Withdrawals are signed by you in the browser, never in chat.</dd></div>
+        <div><dt>Sign for you on Base</dt><dd>Every Base trade and every bridge opens the wallet page, and you send it from your own wallet.</dd></div>
+        <div><dt>Wave a honeypot through</dt><dd>Solana: tokens that can freeze you, or with a permanent delegate or transfer hook, are refused. Base: honeypots, unsellable tokens and 50%+ taxes are refused. Anything else unverified gets a risk card first.</dd></div>
+        <div><dt>Keep you in</dt><dd>It's a Privy wallet in your name. Turn trading off, or export the private key and leave, whenever you like.</dd></div>
+      </dl>
+      <p class="caveat"><b>The trading key isn't risk-free.</b> To trade while you're away, the bot holds a key that can sign Solana swaps for your wallet. A policy keeps it to swap programs, but if that key were ever stolen, a swap could be routed to someone else. Keep only what you trade with in AntSwap, and turn trading off when you're not using it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="chains">
+  <div class="wrap">
+    <div class="head">
+      <h2>Solana and Base, in one chat.</h2>
+      <p class="lede">Keep money on either chain. AntSwap trades where the token lives, and bridges between the two when that's what it takes.</p>
+    </div>
+    <div class="chains">
+      <article class="chain">
+        <p class="dep">Deposit SOL or USDC</p>
+        <h3>Solana</h3>
+        <ul class="says"><li>buy $20 of JUP</li><li>ape 0.5 SOL into pump.fun/…</li><li>sell half my BONK</li></ul>
+        <p>Routed through Jupiter, simulated before you see the card, signed with the bot's trading key once you confirm, or when an order fires. Orders and copy trading run here.</p>
+      </article>
+      <div class="relay">
+        <svg class="trail" viewBox="0 0 120 40" aria-hidden="true"><path d="M4 14h112M116 26H4"/><circle class="go1" r="3.2" cx="4" cy="14"/><circle class="go2" r="3.2" cx="116" cy="26"/></svg>
+        <p class="via">Bridged by <b>Relay</b></p>
+        <ul class="says"><li>swap 1 SOL to ETH on base</li><li>bridge my USDC from base to solana</li></ul>
+        <p>Pay for a Base token with SOL and it bridges and buys in one step.</p>
+      </div>
+      <article class="chain base">
+        <p class="dep">Deposit ETH or USDC</p>
+        <h3>Base</h3>
+        <ul class="says"><li>buy $20 of BRETT on base</li><li>swap 0.01 ETH to DEGEN on base</li><li>sell my BRETT on base</li></ul>
+        <p>Paid from your Base wallet when it holds enough. Risk-checked, and you send it yourself from the wallet page. No ETH for gas? A buy brings $1 of it along.</p>
+      </article>
+    </div>
+    <div class="payask">
+      <div>
+        <h3>Didn't say what to pay with?</h3>
+        <p class="mute">It doesn't guess. If more than one coin could cover it, you get your balances as buttons, on both chains, and pick one.</p>
+        <p class="also">Ethereum, Arbitrum, Optimism, Polygon, BNB Chain, Avalanche, Linea, Blast, Scroll and Unichain work the same way through Relay.</p>
+      </div>
+      <div class="mini" aria-label="Sample chat: the bot asks which coin to pay with">
+        <div class="msg me">buy $20 of BRETT on base</div>
+        <div class="msg">Pay with which?</div>
+        <div class="opts"><span>SOL on Solana · 1.84 ($310.20)</span><span>USDC on Solana · 42.5 ($42.50)</span><span>ETH on Base · 0.0213 ($71.40)</span><span>USDC on Base · 120 ($120.00)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sandband" id="tools">
+  <div class="wrap">
+    <div class="head">
+      <h2>Say it once. It keeps watching.</h2>
+      <p class="lede">The orders you'd usually need a trading terminal for, in a sentence. Confirm the card and they run on their own, through the same checks as any swap.</p>
+    </div>
+    <ol class="tools">
+      <li><b>Take profit</b><code>sell half my WIF at 2x</code><p>2x, +50% and −30% count from your average entry on AntSwap, or from the price now if there isn't one.</p></li>
+      <li><b>Stop loss</b><code>stop loss 30% on BONK</code><p>Say no amount and it sells the lot.</p></li>
+      <li><b>Trailing stop</b><code>trailing stop 20% on JUP</code><p>Rides the highest price it sees and sells once it falls 20% below that.</p></li>
+      <li><b>Limit and breakout buys</b><code>buy $50 of WIF if it dips to $1.80</code><p>A target under the price now is a limit buy. Above it, a breakout buy.</p></li>
+      <li><b>Auto-sell presets</b><span class="chips"><i>TP 2x (half)</i><i>SL −30%</i><i>Trail 20%</i></span><p>One tap under every finished buy.</p></li>
+      <li><b>Copy trading</b><code>copy 7xKX…gAsU 0.1 SOL</code><p>When that Solana wallet buys, you buy a fixed amount. When it sells, you sell the same share. Risk-checked, 10 buys a day at most, up to 5 wallets.</p></li>
+      <li><b>Portfolio and PnL</b><code>pnl</code><p>Value, average entry, open and realized PnL on Solana, with what you hold on Base underneath.</p></li>
+    </ol>
+    <p class="small">Prices are checked every 15 seconds. Orders and copy trading are on Solana; up to 25 open orders, each kept 30 days. <b>my orders</b> lists them with a Cancel button each.</p>
   </div>
 </section>
 
@@ -239,15 +363,16 @@ Quote valid: 30s</div>
         <h3>Start trading</h3>
         <ol class="steps">
           <li><b>Open the bot</b><p>Tap Open in Telegram, then Start.</p></li>
-          <li><b>Create your wallet</b><p>One tap opens the wallet page inside Telegram. Turn on trading there.</p></li>
-          <li><b>Deposit and say it</b><p>Send SOL to your address, then text or speak your first trade.</p></li>
+          <li><b>Create your wallet</b><p>One tap opens the wallet page inside Telegram. It makes your Solana and Base addresses. Turn on trading there.</p></li>
+          <li><b>Deposit and say it</b><p>Send SOL or USDC on Solana, or ETH or USDC on Base. /deposit shows both addresses. Then text or speak your first trade.</p></li>
         </ol>
-        <a class="btn amb tg" href="#setup" style="margin-top:28px;width:100%">Open in Telegram</a>
+        <p class="price"><b>0.75%</b> a trade, swaps and bridges alike. Network fees at cost. No subscription.</p>
+        <a class="btn amb tg" href="#setup" style="margin-top:20px;width:100%">Open in Telegram</a>
       </div>
       <div class="panel dark">
         <div style="font:600 12px/1 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--amb);margin-bottom:10px">For developers</div>
         <h3>Run it yourself</h3>
-        <div class="need"><span>Node 23.6+</span><span>Telegram bot token</span><span>Privy app</span><span>Solana RPC</span><span>USDC on Base for AntSeed</span><span>Whisper endpoint (optional)</span></div>
+        <div class="need"><span>Node 23.6+</span><span>Telegram bot token</span><span>Privy app</span><span>Solana RPC</span><span>Relay API key</span><span>USDC on Base for AntSeed</span><span>Whisper endpoint (optional)</span></div>
         <ol class="steps">
           <li><b>Install</b><div class="cmd"><pre>cd antswap
 npm install
@@ -259,8 +384,9 @@ npm run models</pre></div></li>
 SOLANA_RPC_URL=       <span class="c"># Helius, Triton, QuickNode</span>
 JUPITER_REFERRAL_ACCOUNT=
 STT_BASE_URL=         <span class="c"># voice notes, any Whisper API</span>
+RELAY_API_KEY=        <span class="c"># Base and bridges</span>
 PRIVY_APP_ID=  PRIVY_APP_SECRET=  PRIVY_AUTHORIZATION_KEY=</pre></div></li>
-          <li><b>Set up Privy</b><p>Turn on Telegram login and Solana wallets. Create an authorization key in a key quorum, and a Solana policy that only signs allowlisted swap programs.</p></li>
+          <li><b>Set up Privy</b><p>Turn on Telegram login, and Solana and Ethereum embedded wallets. Create an authorization key in a key quorum, and a Solana policy that only signs allowlisted swap programs.</p></li>
           <li><b>Deploy the wallet page</b><p>Host it over HTTPS and put its URL in WEB_URL.</p><div class="cmd"><pre>cd web && npm install
 cp .env.example .env.local
 npm run build</pre></div></li>
@@ -277,11 +403,13 @@ npm start</pre></div></li>
   <div class="wrap faq">
     <h2>Questions</h2>
     <div>
-      <details open><summary>Does AntSwap hold my money?</summary><p>No. Funds sit in your own Privy wallet. The bot can only sign swaps you confirm, within a policy on that wallet, and you can switch it off any time.</p></details>
-      <details><summary>What does it cost?</summary><p>0.75% per swap, plus Solana's network fee at cost.</p></details>
-      <details><summary>Can I buy memecoins?</summary><p>Yes, including fresh pump.fun tokens by link or address. Unverified tokens get a risk card first, and ones that can freeze you or block selling are refused. There's no cap on trade size.</p></details>
+      <details open><summary>Does AntSwap hold my money?</summary><p>No. Funds sit in your own Privy wallets, one on Solana and one on Base, and you can export the private key and leave whenever you like. To trade for you, the bot holds a key that can sign Solana swaps, limited by a policy on your wallet. That key is a risk: if it were stolen, a swap could be routed to someone else. So keep only what you trade with here, and switch trading off when you're not using it.</p></details>
+      <details><summary>What does it cost?</summary><p>0.75% per trade, on swaps and bridges alike, plus network fees at cost. The card shows the full cost before you confirm.</p></details>
+      <details><summary>Which chains?</summary><p>Solana and Base, with deposits on both. Through Relay you can also trade and bridge on Ethereum, Arbitrum, Optimism, Polygon, BNB Chain, Avalanche, Linea, Blast, Scroll and Unichain.</p></details>
+      <details><summary>Why do I sign Base trades myself?</summary><p>A bridge or an EVM trade sends money to an outside contract, and no wallet policy can check where it ends up. So the bot never signs those: you send them from the wallet page with one tap.</p></details>
+      <details><summary>Can I buy memecoins?</summary><p>Yes, including fresh pump.fun tokens by link or address, and Base tokens by name or contract. Unverified tokens get a risk card first, and ones that can freeze you, block selling or tax half of it are refused. There's no cap on trade size.</p></details>
+      <details><summary>Is copy trading safe?</summary><p>Each copied buy goes through the same risk check and simulation as yours, with a fixed amount per buy and 10 buys a day at most. That keeps the damage bounded, but copying a wallet doesn't make its picks good.</p></details>
       <details><summary>Voice notes in other languages?</summary><p>English for now, up to 30 seconds.</p></details>
-      <details><summary>Other chains?</summary><p>Solana only at launch. Base and others are on the roadmap.</p></details>
     </div>
   </div>
 </section>
@@ -297,7 +425,7 @@ npm start</pre></div></li>
 <footer>
   <div class="wrap">
     <span class="logo"><span class="av" style="width:30px;height:30px"><svg><use href="#ant"/></svg></span>AntSwap</span>
-    <span>Powered by AntSeed · Swaps by Jupiter · Wallets by Privy</span>
+    <span>Powered by AntSeed · Swaps by Jupiter · Bridges by Relay · Wallets by Privy</span>
     <span>Not financial advice. Memecoins can go to zero.</span>
   </div>
 </footer>
