@@ -104,13 +104,6 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(235,207,1
 .flow svg{width:34px;height:34px;fill:none;stroke:var(--g);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .flow p{color:var(--gmute);font-size:16px}
 .tag{justify-self:start;font-size:13px;font-weight:800;color:var(--sand);background:var(--g);border-radius:6px;padding:2px 9px}
-.guard{margin-top:clamp(40px,5vw,64px);background:var(--g);color:var(--sand);border-radius:22px;padding:clamp(24px,3.4vw,44px);display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:24px 48px}
-.guard h3{font-size:clamp(26px,2.6vw,34px);font-stretch:125%;line-height:1.05}
-.guard dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 36px}
-.guard dt{font-weight:800;font-size:18px;color:var(--amb);margin-bottom:4px}
-.guard dd{margin:0;font-size:16px;color:var(--mute)}
-.guard .caveat{grid-column:1/-1;margin:0;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--sand) 22%,transparent);font-size:15px;color:var(--mute)}
-.guard .caveat b{color:var(--sand)}
 .foot{margin-top:clamp(28px,4vw,44px);font:13px/1.5 "JetBrains Mono",monospace;color:var(--mute)}
 /* chains */
 .chains{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr) minmax(0,1fr);gap:20px;align-items:stretch}
@@ -191,8 +184,8 @@ details p{padding-bottom:20px;color:var(--mute);max-width:62ch}
 footer{padding:28px max(5vw,16px) 40px;background:var(--gd);font-size:15px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
 footer .logo{color:var(--sand);font-size:18px}
-@media (max-width:1000px){.chains{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.relay{grid-column:1/-1;grid-row:2}.guard{grid-template-columns:minmax(0,1fr)}.tools li{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.tools li p{grid-column:2}.flow{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0;gap:28px}.flow li{border-top:2px solid var(--g)}.setup,.faq{grid-template-columns:minmax(0,1fr)}.flow li:last-child{grid-column:1/-1}}
-@media (max-width:760px){.chains,.payask,.guard dl{grid-template-columns:minmax(0,1fr)}.relay{grid-row:auto}.tools li{grid-template-columns:minmax(0,1fr)}.tools li p{grid-column:auto}.hero,.head,.end{grid-template-columns:minmax(0,1fr)}nav .links{display:none}nav .btn{margin-left:auto}.screen{height:520px}.flow{grid-template-columns:minmax(0,1fr)}.flow li:last-child{grid-column:auto}.end svg{justify-self:start;max-width:160px}}
+@media (max-width:1000px){.chains{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.relay{grid-column:1/-1;grid-row:2}.tools li{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.tools li p{grid-column:2}.flow{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0;gap:28px}.flow li{border-top:2px solid var(--g)}.setup,.faq{grid-template-columns:minmax(0,1fr)}.flow li:last-child{grid-column:1/-1}}
+@media (max-width:760px){.chains,.payask{grid-template-columns:minmax(0,1fr)}.relay{grid-row:auto}.tools li{grid-template-columns:minmax(0,1fr)}.tools li p{grid-column:auto}.hero,.head,.end{grid-template-columns:minmax(0,1fr)}nav .links{display:none}nav .btn{margin-left:auto}.screen{height:520px}.flow{grid-template-columns:minmax(0,1fr)}.flow li:last-child{grid-column:auto}.end svg{justify-self:start;max-width:160px}}
 @media (max-width:460px){.cmd pre{font-size:13px}.logo{font-size:19px}nav .btn{padding:0 14px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wave i,.keys .go,.trail circle{animation:none}.st,h1 span{transition:none}}
 </style>
@@ -271,16 +264,6 @@ Quote valid: 30s</div>
       <li><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/></svg><h3>Checked and simulated</h3><p>A risk check on the token, then the exact trade is checked and, on Solana, run on a simulator. The card shows the result.</p></li>
       <li><svg viewBox="0 0 24 24"><path d="M9 11V5a2 2 0 0 1 4 0v5l5 1a2 2 0 0 1 1.6 2.3L18.8 18a3 3 0 0 1-3 2.5H11a3 3 0 0 1-2.4-1.2L5 14.5a1.6 1.6 0 0 1 2.3-2.2z"/></svg><h3>You tap Confirm</h3><p>A trade goes through when you tap. Orders and copy trades you set up run on their own when they trigger. Base trades and bridges you sign yourself, on the wallet page.</p></li>
     </ol>
-    <div class="guard">
-      <h3>What the bot can't do</h3>
-      <dl>
-        <div><dt>Sign a trade it hasn't checked</dt><dd>Every trade it signs, orders and copy trades included, is decoded, checked against an allowlist and simulated first. Withdrawals are signed by you in the browser, never in chat.</dd></div>
-        <div><dt>Sign for you on Base</dt><dd>Every Base trade and every bridge opens the wallet page, and you send it from your own wallet.</dd></div>
-        <div><dt>Wave a honeypot through</dt><dd>Solana: tokens that can freeze you, or with a permanent delegate or transfer hook, are refused. Base: honeypots, unsellable tokens and 50%+ taxes are refused. Anything else unverified gets a risk card first.</dd></div>
-        <div><dt>Keep you in</dt><dd>It's a Privy wallet in your name. Turn trading off, or export the private key and leave, whenever you like.</dd></div>
-      </dl>
-      <p class="caveat"><b>The trading key isn't risk-free.</b> To trade while you're away, the bot holds a key that can sign Solana swaps for your wallet. A policy keeps it to swap programs, but if that key were ever stolen, a swap could be routed to someone else. Keep only what you trade with in AntSwap, and turn trading off when you're not using it.</p>
-    </div>
   </div>
 </section>
 
